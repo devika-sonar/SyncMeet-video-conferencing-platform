@@ -85,14 +85,30 @@ export default function Authentication() {
                 <Grid
                     size={{ xs: false, sm: 5, md: 7 }}
                     sx={{
-                        display: { xs: 'none', sm: 'block' },
-                        backgroundImage: 'url(/background.png)',
-                        backgroundRepeat: 'no-repeat',
-                        backgroundColor: '#08070d',
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center'
+                        display: { xs: 'none', sm: 'flex' },
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        p: 6,
+                        backgroundColor: '#f4f6f9',
+                        borderRight: '1px solid #e0e0e0'
                     }}
-                />
+                >
+                    <Box sx={{ maxWidth: 420, textAlign: 'center' }}>
+                        <Box
+                            component="img"
+                            src="/home-call.jpg"
+                            alt="People smiling on a SyncMeet video call"
+                            sx={{ width: '100%', height: 'auto', mixBlendMode: 'multiply', mb: 2 }}
+                        />
+                        <Typography variant="h5" fontWeight={600} sx={{ color: '#202124', mb: 0.75 }}>
+                            SyncMeet
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary">
+                            Sign in to start instant rooms, save meeting history, and rejoin calls in one click.
+                        </Typography>
+                    </Box>
+                </Grid>
 
                 <Grid
                     size={{ xs: 12, sm: 7, md: 5 }}

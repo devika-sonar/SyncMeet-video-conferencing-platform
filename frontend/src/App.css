@@ -1,130 +1,143 @@
-/* Landing Page (restored original SyncMeet look) */
+/* Landing Page (clean light theme matching Home) */
 .landingPageContainer {
   min-height: 100vh;
   width: 100%;
-  background-color: #08070d;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  color: #ffffff;
+  background-color: #f4f6f9;
+  color: #202124;
   display: flex;
   flex-direction: column;
 }
 
 .landingPageContainer nav {
-  padding: 1.5rem 2.2rem;
+  padding: 0.95rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
 }
 
 .landingPageContainer nav h2 {
-  font-size: 1.65rem;
+  font-size: 1.45rem;
   font-weight: 600;
+  color: #202124;
   cursor: pointer;
 }
 
 .landingPageContainer nav .navlist {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  font-size: 0.98rem;
+  gap: 1.2rem;
+  font-size: 0.95rem;
 }
 
 .landingPageContainer nav .navlist button,
 .landingPageContainer nav .navlist a {
   background: none;
   border: none;
-  color: #ffffff;
+  color: #5f6368;
   font: inherit;
+  font-weight: 500;
   cursor: pointer;
   text-decoration: none;
-  padding: 0.35rem 0.2rem;
+  padding: 0.4rem 0.35rem;
 }
 
 .landingPageContainer nav .navlist button:hover,
 .landingPageContainer nav .navlist a:hover {
-  color: #ff9839;
+  color: #1976d2;
 }
 
 .landingPageContainer nav .navlist .navLoginBtn {
-  background: #d97500;
-  padding: 0.5rem 1.1rem;
+  background: #1976d2;
+  color: #ffffff;
+  padding: 0.48rem 1.15rem;
   border-radius: 6px;
   font-weight: 500;
 }
 
 .landingPageContainer nav .navlist .navLoginBtn:hover {
-  background: #c46800;
+  background: #1565c0;
   color: #ffffff;
 }
 
 .landingMainContainer {
   flex: 1;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3rem;
   align-items: center;
-  padding: 2rem 3rem 4rem;
-  max-width: 1180px;
+  padding: 2.5rem 2rem 3.5rem;
+  max-width: 1140px;
   width: 100%;
   margin: 0 auto;
 }
 
 .landingHeroText {
-  max-width: 620px;
+  max-width: 560px;
 }
 
 .landingHeroText h1 {
-  font-size: clamp(2.4rem, 4.8vw, 3.6rem);
+  font-size: clamp(2.25rem, 4.4vw, 3.25rem);
   font-weight: 600;
   line-height: 1.18;
   margin-bottom: 1rem;
+  color: #202124;
 }
 
 .landingHeroText p {
-  font-size: 1.25rem;
-  color: #d6d3e1;
+  font-size: 1.12rem;
+  color: #5f6368;
+  line-height: 1.6;
   margin-bottom: 2rem;
 }
 
 .landingCtaRow {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
   flex-wrap: wrap;
 }
 
 .landingGetStarted {
   display: inline-block;
-  background: #d97500;
+  background: #1976d2;
   color: #ffffff;
   text-decoration: none;
-  padding: 0.85rem 1.8rem;
+  padding: 0.8rem 1.65rem;
   border-radius: 8px;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 500;
   border: none;
   cursor: pointer;
 }
 
 .landingGetStarted:hover {
-  background: #c46800;
+  background: #1565c0;
 }
 
 .landingGuestBtn {
   display: inline-block;
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  padding: 0.82rem 1.5rem;
+  background: #ffffff;
+  color: #202124;
+  border: 1px solid #dadce0;
+  padding: 0.78rem 1.45rem;
   border-radius: 8px;
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
 }
 
 .landingGuestBtn:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: #f1f3f4;
+  border-color: #bdc1c6;
+}
+
+.landingIllustrationCol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Home & History Pages (clean light layout) */
@@ -205,14 +218,11 @@
 }
 
 @media (max-width: 860px) {
+  .landingMainContainer,
   .meetContainer {
     grid-template-columns: 1fr;
     gap: 2rem;
     padding: 1.75rem 1.25rem;
-  }
-
-  .landingMainContainer {
-    padding: 2rem 1.5rem 3rem;
   }
 }
 

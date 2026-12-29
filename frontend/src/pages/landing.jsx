@@ -12,10 +12,7 @@ export default function LandingPage() {
     };
 
     return (
-        <div
-            className="landingPageContainer"
-            style={{ backgroundImage: 'url(/background.png)' }}
-        >
+        <div className="landingPageContainer">
             <nav>
                 <div className="navHeader" onClick={() => navigate('/')}>
                     <h2>SyncMeet</h2>
@@ -44,9 +41,9 @@ export default function LandingPage() {
             <main className="landingMainContainer">
                 <div className="landingHeroText">
                     <h1>
-                        <span style={{ color: '#FF9839' }}>Connect</span> with your loved ones
+                        <span style={{ color: '#1976d2' }}>Connect</span> with your loved ones
                     </h1>
-                    <p>Cover a distance by SyncMeet</p>
+                    <p>Simple, reliable video calls and screen sharing right from your browser.</p>
                     <div className="landingCtaRow">
                         <Link to={hasToken ? '/home' : '/auth'} className="landingGetStarted">
                             Get Started
@@ -55,6 +52,14 @@ export default function LandingPage() {
                             Start Guest Call
                         </button>
                     </div>
+                </div>
+
+                <div className="landingIllustrationCol">
+                    <img
+                        src="/home-call.jpg"
+                        alt="People smiling on a SyncMeet video call"
+                        className="homeIllustrationImg"
+                    />
                 </div>
             </main>
         </div>

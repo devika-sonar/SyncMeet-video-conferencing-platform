@@ -1,125 +1,153 @@
 import * as React from 'react';
+import Alert from '@mui/material/Alert';
 import Avatar from '@mui/material/Avatar';
-import Button from '@mui/material/Button';
-import CssBaseline from '@mui/material/CssBaseline';
-import TextField from '@mui/material/TextField';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
-import Link from '@mui/material/Link';
-import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import Paper from '@mui/material/Paper';
+import Snackbar from '@mui/material/Snackbar';
+import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../contexts/AuthContext';
-import { Snackbar } from '@mui/material';
-
-
-
-// TODO remove, this demo shouldn't need to reset the theme.
-
-const defaultTheme = createTheme();
+import { extractErrorMessage } from '../utils/roomUtils';
 
 export default function Authentication() {
-
-    
-
-    const [username, setUsername] = React.useState();
-    const [password, setPassword] = React.useState();
-    const [name, setName] = React.useState();
-    const [error, setError] = React.useState();
-    const [message, setMessage] = React.useState();
-
-
-    const [formState, setFormState] = React.useState(0);
-
-    const [open, setOpen] = React.useState(false)
-
-
+    const navigate = useNavigate();
     const { handleRegister, handleLogin } = React.useContext(AuthContext);
 
-    let handleAuth = async () => {
+    const [formState, setFormState] = React.useState(0); // 0 = sign in, 1 = sign up
+    const [name, setName] = React.useState('');
+    const [username, setUsername] = React.useState('');
+    const [password, setPassword] = React.useState('');
+    const [error, setError] = React.useState('');
+    const [message, setMessage] = React.useState('');
+    const [open, setOpen] = React.useState(false);
+    const [submitting, setSubmitting] = React.useState(false);
+
+    const switchMode = (mode) => {
+        setFormState(mode);
+        setError('');
+    };
+
+    const handleSnackbarClose = (event, reason) => {
+        if (reason === 'clickaway') return;
+        setOpen(false);
+    };
+
+    const handleAuth = async (event) => {
+        event.preventDefault();
+        setError('');
+
+        const trimmedUsername = username.trim();
+        const trimmedName = name.trim();
+
+        if (formState === 1 && !trimmedName) {
+            setError('Please enter your full name.');
+            return;
+        }
+        if (!trimmedUsername) {
+            setError('Please enter a username.');
+            return;
+        }
+        if (!password) {
+            setError('Please enter your password.');
+            return;
+        }
+        if (formState === 1 && password.length < 6) {
+            setError('Password must be at least 6 characters long.');
+            return;
+        }
+
+        setSubmitting(true);
         try {
             if (formState === 0) {
-
-                let result = await handleLogin(username, password)
-
-
-            }
-            if (formState === 1) {
-                let result = await handleRegister(name, username, password);
-                console.log(result);
-                setUsername("");
-                setMessage(result);
+                await handleLogin(trimmedUsername, password);
+            } else {
+                const result = await handleRegister(trimmedName, trimmedUsername, password);
+                setName('');
+                setPassword('');
+                setMessage(result || 'Account created. Please sign in.');
                 setOpen(true);
-                setError("")
-                setFormState(0)
-                setPassword("")
+                setFormState(0);
             }
         } catch (err) {
-
-            console.log(err);
-            let message = (err.response.data.message);
-            setError(message);
+            setError(extractErrorMessage(err, 'Authentication failed. Please try again.'));
+        } finally {
+            setSubmitting(false);
         }
-    }
-
+    };
 
     return (
-        <ThemeProvider theme={defaultTheme}>
-            <Grid container component="main" sx={{ height: '100vh' }}>
-                <CssBaseline />
+        <>
+            <Grid container component="main" sx={{ minHeight: '100vh' }}>
                 <Grid
-                    item
-                    xs={false}
-                    sm={4}
-                    md={7}
+                    size={{ xs: false, sm: 5, md: 7 }}
                     sx={{
-                        backgroundImage: 'url(https://source.unsplash.com/random?wallpapers)',
+                        display: { xs: 'none', sm: 'block' },
+                        backgroundImage: 'url(/background.png)',
                         backgroundRepeat: 'no-repeat',
-                        backgroundColor: (t) =>
-                            t.palette.mode === 'light' ? t.palette.grey[50] : t.palette.grey[900],
+                        backgroundColor: '#08070d',
                         backgroundSize: 'cover',
-                        backgroundPosition: 'center',
+                        backgroundPosition: 'center'
                     }}
                 />
-                <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square>
+
+                <Grid
+                    size={{ xs: 12, sm: 7, md: 5 }}
+                    component={Paper}
+                    elevation={4}
+                    square
+                    sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        p: { xs: 3, sm: 6 }
+                    }}
+                >
                     <Box
                         sx={{
-                            my: 8,
-                            mx: 4,
+                            width: '100%',
+                            maxWidth: 400,
                             display: 'flex',
                             flexDirection: 'column',
-                            alignItems: 'center',
+                            alignItems: 'center'
                         }}
                     >
                         <Avatar sx={{ m: 1, bgcolor: 'secondary.main' }}>
                             <LockOutlinedIcon />
                         </Avatar>
 
-
-                        <div>
-                            <Button variant={formState === 0 ? "contained" : ""} onClick={() => { setFormState(0) }}>
+                        <Box sx={{ display: 'flex', gap: 1, mt: 1, mb: 2 }}>
+                            <Button
+                                variant={formState === 0 ? 'contained' : 'text'}
+                                onClick={() => switchMode(0)}
+                            >
                                 Sign In
                             </Button>
-                            <Button variant={formState === 1 ? "contained" : ""} onClick={() => { setFormState(1) }}>
+                            <Button
+                                variant={formState === 1 ? 'contained' : 'text'}
+                                onClick={() => switchMode(1)}
+                            >
                                 Sign Up
                             </Button>
-                        </div>
+                        </Box>
 
-                        <Box component="form" noValidate sx={{ mt: 1 }}>
-                            {formState === 1 ? <TextField
-                                margin="normal"
-                                required
-                                fullWidth
-                                id="username"
-                                label="Full Name"
-                                name="username"
-                                value={name}
-                                autoFocus
-                                onChange={(e) => setName(e.target.value)}
-                            /> : <></>}
+                        <Box component="form" onSubmit={handleAuth} noValidate sx={{ width: '100%' }}>
+                            {formState === 1 && (
+                                <TextField
+                                    margin="normal"
+                                    required
+                                    fullWidth
+                                    id="full-name"
+                                    label="Full Name"
+                                    name="name"
+                                    value={name}
+                                    autoComplete="name"
+                                    onChange={(e) => setName(e.target.value)}
+                                />
+                            )}
 
                             <TextField
                                 margin="normal"
@@ -129,9 +157,9 @@ export default function Authentication() {
                                 label="Username"
                                 name="username"
                                 value={username}
-                                autoFocus
+                                autoComplete="username"
+                                autoFocus={formState === 0}
                                 onChange={(e) => setUsername(e.target.value)}
-
                             />
                             <TextField
                                 margin="normal"
@@ -141,35 +169,55 @@ export default function Authentication() {
                                 label="Password"
                                 value={password}
                                 type="password"
+                                autoComplete={formState === 0 ? 'current-password' : 'new-password'}
                                 onChange={(e) => setPassword(e.target.value)}
-
                                 id="password"
                             />
 
-                            <p style={{ color: "red" }}>{error}</p>
+                            {error && (
+                                <Typography variant="body2" color="error" sx={{ mt: 1 }}>
+                                    {error}
+                                </Typography>
+                            )}
 
                             <Button
-                                type="button"
+                                type="submit"
                                 fullWidth
                                 variant="contained"
-                                sx={{ mt: 3, mb: 2 }}
-                                onClick={handleAuth}
+                                disabled={submitting}
+                                sx={{ mt: 3, mb: 1.5, py: 1.15 }}
                             >
-                                {formState === 0 ? "Login " : "Register"}
+                                {submitting
+                                    ? 'Please wait...'
+                                    : formState === 0
+                                        ? 'Login'
+                                        : 'Register'}
                             </Button>
 
+                            <Button
+                                fullWidth
+                                variant="text"
+                                color="inherit"
+                                onClick={() => navigate('/')}
+                                sx={{ color: 'text.secondary' }}
+                            >
+                                Back to Home
+                            </Button>
                         </Box>
                     </Box>
                 </Grid>
             </Grid>
 
             <Snackbar
-
                 open={open}
                 autoHideDuration={4000}
-                message={message}
-            />
-
-        </ThemeProvider>
+                onClose={handleSnackbarClose}
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+            >
+                <Alert onClose={handleSnackbarClose} severity="success" variant="filled">
+                    {message}
+                </Alert>
+            </Snackbar>
+        </>
     );
 }

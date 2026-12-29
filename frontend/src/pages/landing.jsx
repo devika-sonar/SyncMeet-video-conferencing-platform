@@ -1,53 +1,62 @@
-import React from 'react'
-import "../App.css"
-import { Link, useNavigate } from 'react-router-dom'
+import React from 'react';
+import '../App.css';
+import { Link, useNavigate } from 'react-router-dom';
+import { generateRoomCode } from '../utils/roomUtils';
+
 export default function LandingPage() {
+    const navigate = useNavigate();
+    const hasToken = Boolean(localStorage.getItem('token'));
 
-
-    const router = useNavigate();
+    const handleGuestJoin = () => {
+        navigate(`/${generateRoomCode()}`);
+    };
 
     return (
-        <div className='landingPageContainer'>
+        <div
+            className="landingPageContainer"
+            style={{ backgroundImage: 'url(/background.png)' }}
+        >
             <nav>
-                <div className='navHeader'>
+                <div className="navHeader" onClick={() => navigate('/')}>
                     <h2>SyncMeet</h2>
                 </div>
-                <div className='navlist'>
-                    <p onClick={() => {
-                        router("/aljk23")
-                    }}>Join as Guest</p>
-                    <p onClick={() => {
-                        router("/auth")
-
-                    }}>Register</p>
-                    <div onClick={() => {
-                        router("/auth")
-
-                    }} role='button'>
-                        <p>Login</p>
-                    </div>
+                <div className="navlist">
+                    <button type="button" onClick={handleGuestJoin}>
+                        Join as Guest
+                    </button>
+                    {hasToken ? (
+                        <button type="button" className="navLoginBtn" onClick={() => navigate('/home')}>
+                            Dashboard
+                        </button>
+                    ) : (
+                        <>
+                            <button type="button" onClick={() => navigate('/auth')}>
+                                Register
+                            </button>
+                            <button type="button" className="navLoginBtn" onClick={() => navigate('/auth')}>
+                                Login
+                            </button>
+                        </>
+                    )}
                 </div>
             </nav>
 
-
-            <div className="landingMainContainer">
-                <div>
-                    <h1><span style={{ color: "#FF9839" }}>Connect</span> with your loved Ones</h1>
-
-                    <p>Cover a distance by SyncMeet </p>
-                    <div role='button'>
-                        <Link to={"/auth"}>Get Started</Link>
+            <main className="landingMainContainer">
+                <div className="landingHeroText">
+                    <h1>
+                        <span style={{ color: '#FF9839' }}>Connect</span> with your loved ones
+                    </h1>
+                    <p>Cover a distance by SyncMeet</p>
+                    <div className="landingCtaRow">
+                        <Link to={hasToken ? '/home' : '/auth'} className="landingGetStarted">
+                            Get Started
+                        </Link>
+                        <button type="button" className="landingGuestBtn" onClick={handleGuestJoin}>
+                            Start Guest Call
+                        </button>
                     </div>
                 </div>
-                <div>
-
-                    <img src="/mobile.png" alt="" />
-
-                </div>
-            </div>
-
-
-
+            </main>
         </div>
-    )
+    );
 }
